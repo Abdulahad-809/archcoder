@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package spacefractions;
+
+// Internal RPC view for the game service. The desktop build keeps this same
+// behaviour behind a REST facade; this contract remains for traceability and
+// for a future split into separate processes.
+service GameService {
+  rpc Play(PlayRequest) returns (PlayResponse) {}
+  rpc SubmitAnswer(AnswerRequest) returns (AnswerResponse) {}
+  rpc Pause(GameRequest) returns (StateResponse) {}
+  rpc Resume(GameRequest) returns (StateResponse) {}
+  rpc GameOver(GameRequest) returns (StateResponse) {}
+  rpc ViewScore(GameRequest) returns (ScoreResponse) {}
+}
+
+message PlayRequest {
+  int32 gameId = 1;
+}
+
+message PlayResponse {
+  int32 gameId = 1;
+}
+
+message GameRequest {
+  int32 gameId = 1;
+}
+
+message AnswerRequest {
+  int32 gameId = 1;
+  string answer = 2;
+}
+
+message AnswerResponse {
+  int32 gameId = 1;
+  bool correct = 2;
+  string correctAnswer = 3;
+  string explanation = 4;
+  int32 score = 5;
+  bool gameOver = 6;
+}
+
+message StateResponse {
+  string state = 1;
+}
+
+message ScoreResponse {
+  int32 gameId = 1;
+  int32 score = 2;
+}

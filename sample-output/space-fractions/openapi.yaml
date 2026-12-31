@@ -1,0 +1,290 @@
+openapi: 3.0.0
+info:
+  title: Space Fractions API
+  description: API for the Space Fractions desktop game.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:{port}
+    variables:
+      port:
+        default: "0"
+paths:
+  /play:
+    get:
+      summary: Play the game
+      description: Starts a new round and returns the first question.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Game started
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [gameId, question]
+                properties:
+                  gameId:
+                    type: string
+                    description: Game ID
+                  question:
+                    $ref: "#/components/schemas/Question"
+  /games/{gameId}/answer:
+    post:
+      summary: Submit an answer
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer]
+              properties:
+                answer:
+                  type: string
+      responses:
+        "200":
+          description: Answer checked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnswerResult"
+        "400":
+          description: Invalid input or game state
+  /games/{gameId}/pause:
+    post:
+      summary: Pause the game
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Game paused
+  /games/{gameId}/resume:
+    post:
+      summary: Resume the game
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Game resumed
+  /games/{gameId}/quit:
+    post:
+      summary: Abandon the current game
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Game abandoned
+  /games/{gameId}/score:
+    get:
+      summary: View Score
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Score"
+  /score-history:
+    get:
+      summary: View Score history
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Completed games
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  games:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Score"
+  /help:
+    get:
+      summary: View Help
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Help content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Help"
+  /questions:
+    get:
+      summary: List questions (administrator)
+      security:
+        - bearerAuth: []
+        - adminPassword: []
+      responses:
+        "200":
+          description: Question bank
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  questions:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Question"
+    put:
+      summary: Update Questions (administrator)
+      security:
+        - bearerAuth: []
+        - adminPassword: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [questions]
+              properties:
+                questions:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/Question"
+      responses:
+        "200":
+          description: Questions updated
+  /admin/password:
+    post:
+      summary: Set (first use) or verify the administrator password
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Password accepted
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    adminPassword:
+      type: apiKey
+      in: header
+      name: X-Admin-Password
+  schemas:
+    Question:
+      type: object
+      required: [id, prompt, options]
+      properties:
+        id:
+          type: string
+        prompt:
+          type: string
+        visual:
+          type: object
+          nullable: true
+        options:
+          type: array
+          items:
+            type: string
+        questionNumber:
+          type: integer
+        total:
+          type: integer
+        round:
+          type: integer
+    AnswerResult:
+      type: object
+      required: [correct, correctAnswer, explanation]
+      properties:
+        correct:
+          type: boolean
+        correctAnswer:
+          type: string
+        explanation:
+          type: string
+        points:
+          type: integer
+        score:
+          type: integer
+        correctCount:
+          type: integer
+        total:
+          type: integer
+        questionNumber:
+          type: integer
+        gameOver:
+          type: boolean
+        nextQuestion:
+          $ref: "#/components/schemas/Question"
+          nullable: true
+    Score:
+      type: object
+      properties:
+        gameId:
+          type: string
+        score:
+          type: integer
+        correctCount:
+          type: integer
+        total:
+          type: integer
+        savedAt:
+          type: integer
+    Help:
+      type: object
+      properties:
+        title:
+          type: string
+        intro:
+          type: string
+        controls:
+          type: array
+          items:
+            type: string
+        tips:
+          type: array
+          items:
+            type: string

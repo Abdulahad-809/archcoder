@@ -1,0 +1,21 @@
+{
+  "name": "space-fractions",
+  "version": "1.0.0",
+  "description": "Space Fractions — a desktop game that helps sixth graders master fractions.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "smoke": "node smoke/run-smoke.js",
+    "package": "electron-packager . SpaceFractions --platform=win32 --arch=x64 --out=dist --overwrite --ignore=^/test --ignore=^/docs --ignore=^/sql --ignore=^/k8s --ignore=^/architecture.md --ignore=^/traceability_matrix.csv --ignore=^/openapi.yaml --ignore=^/internal.proto"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.16.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.0",
+    "electron": "^34.0.0"
+  }
+}

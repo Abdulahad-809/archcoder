@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/build/
+/dist/
+/output/
+.venv/
+node_modules/
+/sample-output/space-fractions/dist/

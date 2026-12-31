@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Fractions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <svg class="stars" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+
+  <main id="app">
+
+    <!-- Introductory movie -->
+    <section class="screen active" data-screen="intro" aria-labelledby="intro-title">
+      <div class="launch-pad" aria-hidden="true">
+        <div class="rocket" id="rocket">
+          <svg viewBox="0 0 120 220" width="120" height="220" role="img" aria-label="Rocket">
+            <path d="M60 0 C75 45 78 70 66 96 L54 96 C42 70 45 45 60 0Z" fill="#e7edff" />
+            <circle cx="60" cy="72" r="16" fill="#39a7ff" />
+            <path d="M40 96 H80 L74 150 H46 Z" fill="#d6dff7" />
+            <path d="M34 150 L60 210 L46 150 Z" fill="#ff7a5c" />
+            <path d="M86 150 L60 210 L74 150 Z" fill="#ff7a5c" />
+            <path d="M40 96 L26 128 L46 130 Z" fill="#ffb45c" />
+            <path d="M80 96 L94 128 L74 130 Z" fill="#ffb45c" />
+          </svg>
+          <div class="flame"></div>
+        </div>
+      </div>
+      <div class="intro-copy">
+        <p class="kicker">Mission 1</p>
+        <h1 id="intro-title">Space Fractions</h1>
+        <p class="lede">Your ship is fueled by fractions. Solve the challenges and guide it safely home.</p>
+        <button class="primary" id="start-mission" data-testid="start" type="button">Launch mission</button>
+      </div>
+    </section>
+
+    <!-- Main menu -->
+    <section class="screen" data-screen="menu" aria-labelledby="menu-title">
+      <div class="planet-scene" aria-hidden="true">
+        <svg viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="Saturn and an asteroid">
+          <circle cx="180" cy="210" r="105" fill="#f4c76b" />
+          <ellipse cx="180" cy="210" rx="190" ry="42" fill="none" stroke="#e9b556" stroke-width="14" transform="rotate(-16 180 210)" />
+          <circle cx="430" cy="90" r="34" fill="#8b6f9a" />
+          <circle cx="430" cy="90" r="34" fill="none" stroke="#6f5680" stroke-width="6" />
+        </svg>
+      </div>
+      <div class="menu-card">
+        <p class="kicker">Mission Control</p>
+        <h1 id="menu-title">Choose your course</h1>
+        <div class="menu-buttons">
+          <button class="primary wide" data-testid="play" type="button">Play game</button>
+          <button class="secondary wide" data-testid="score" type="button">View Score</button>
+          <button class="secondary wide" data-testid="help" type="button">View Help</button>
+          <button class="secondary wide" data-testid="admin" type="button">Admin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Play -->
+    <section class="screen" data-screen="play" id="play-screen" aria-labelledby="question-title">
+      <header class="mission-bar">
+        <div class="mission-info">
+          <span id="round-label">Round 1</span>
+          <span id="progress-label">Question 1 of 8</span>
+        </div>
+        <div class="score-chip" aria-live="polite">Score <strong id="score-value">0</strong></div>
+        <button class="icon-button" id="pause-button" data-testid="pause" type="button" aria-label="Pause mission">❚❚</button>
+      </header>
+      <div class="question-card">
+        <div class="visual-box" id="visual-box" aria-hidden="true"></div>
+        <div class="question-body">
+          <h2 id="question-title">Question</h2>
+          <p class="prompt" id="prompt-text"></p>
+          <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+          <div class="feedback hidden" id="feedback" aria-live="polite">
+            <p class="feedback-title" id="feedback-title"></p>
+            <p class="feedback-text" id="feedback-text"></p>
+            <button class="primary" id="next-button" data-testid="next" type="button">Next question</button>
+          </div>
+        </div>
+      </div>
+      <footer class="progress-dots" id="progress-dots" aria-label="Mission progress"></footer>
+    </section>
+
+    <!-- Pause overlay -->
+    <div class="overlay hidden" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="overlay-card">
+        <h2 id="pause-title">Mission paused</h2>
+        <p>The stars are waiting. Take a breath, then resume.</p>
+        <div class="overlay-actions">
+          <button class="primary" data-testid="resume" type="button">Resume</button>
+          <button class="secondary" data-testid="quit" type="button">Abort mission</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ending scene with feedback -->
+    <section class="screen" data-screen="ending" aria-labelledby="ending-title">
+      <div class="ending-scene" aria-hidden="true">
+        <svg viewBox="0 0 360 260" width="360" height="260" role="img" aria-label="Landed rocket and stars">
+          <path d="M180 40 C196 82 199 106 187 132 L173 132 C161 106 164 82 180 40Z" fill="#e7edff" />
+          <circle cx="180" cy="104" r="15" fill="#39a7ff" />
+          <path d="M162 132 H198 L192 182 H168 Z" fill="#d6dff7" />
+          <path d="M156 182 L180 238 L168 182 Z" fill="#ff7a5c" />
+          <path d="M204 182 L180 238 L192 182 Z" fill="#ff7a5c" />
+        </svg>
+      </div>
+      <div class="ending-card">
+        <p class="kicker">Mission complete</p>
+        <h1 id="ending-title">You made it home</h1>
+        <div class="stars-award" id="stars-award" aria-label="Award"></div>
+        <p class="big-score" id="ending-score">0 / 800</p>
+        <p class="ending-message" id="ending-message"></p>
+        <div class="ending-actions">
+          <button class="primary" data-testid="play-again" type="button">Play again</button>
+          <button class="secondary" data-testid="menu" type="button">Back to menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Score -->
+    <section class="screen" data-screen="score" aria-labelledby="score-title">
+      <div class="content-card">
+        <p class="kicker">Flight log</p>
+        <h1 id="score-title">Mission scores</h1>
+        <ul class="score-list" id="score-list"></ul>
+        <button class="secondary" data-testid="back-menu" type="button">Back to menu</button>
+      </div>
+    </section>
+
+    <!-- View Help -->
+    <section class="screen" data-screen="help" aria-labelledby="help-title">
+      <div class="content-card">
+        <p class="kicker">Mission briefing</p>
+        <h1 id="help-title">How to play</h1>
+        <div id="help-content"></div>
+        <button class="secondary" data-testid="back-menu" type="button">Back to menu</button>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section class="screen" data-screen="admin" aria-labelledby="admin-title">
+      <div class="content-card admin-card">
+        <p class="kicker">Restricted area</p>
+        <h1 id="admin-title">Mission Control</h1>
+        <div id="admin-password-view">
+          <p id="admin-password-hint">Enter an administrator password. On your first visit, the password you enter becomes the password for this area.</p>
+          <form id="admin-password-form">
+            <label for="admin-password">Administrator password</label>
+            <input id="admin-password" data-testid="admin-password" type="password" autocomplete="current-password" required minlength="6" />
+            <button class="primary" data-testid="admin-submit" type="submit">Enter</button>
+          </form>
+        </div>
+        <div id="admin-editor" class="hidden" data-testid="admin-editor">
+          <p>Edit a question, then save. The correct answer must be one of the four options.</p>
+          <div class="editor-list" id="editor-list"></div>
+          <div class="editor-actions">
+            <button class="primary" data-testid="admin-save" type="button">Save questions</button>
+            <span id="admin-saved" class="saved-note hidden" data-testid="admin-saved">Saved.</span>
+          </div>
+        </div>
+        <button class="secondary" data-testid="back-menu" type="button">Back to menu</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

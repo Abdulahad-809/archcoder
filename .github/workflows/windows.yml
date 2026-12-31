@@ -1,0 +1,55 @@
+# Tests ArchCoder on real Windows, builds ArchCoder.exe, and checks the sample game there.
+name: windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archcoder:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s tests -t .
+      - run: pyinstaller packaging/archcoder.spec
+      - name: The program starts and stays open
+        shell: pwsh
+        run: |
+          $app = Start-Process dist/ArchCoder.exe -PassThru
+          Start-Sleep 12
+          if ($app.HasExited) { throw "ArchCoder.exe closed with code $($app.ExitCode)" }
+          $title = (Get-Process ArchCoder | Where-Object MainWindowTitle | Select-Object -First 1).MainWindowTitle
+          if ($title -notlike "ArchCoder*") { throw "No window was found" }
+          "Window: $title"
+          Stop-Process -Name ArchCoder
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArchCoder
+          path: dist/ArchCoder.exe
+
+  sample-game:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: sample-output/space-fractions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run smoke
+      - run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpaceFractions
+          path: sample-output/space-fractions/dist/*/

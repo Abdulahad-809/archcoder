@@ -1,0 +1,9 @@
+Requirement ID,Short Text,Diagram(s),Component(s),Artifact filename(s),Rationale,Test(s)
+FR-1,Play game,UseCaseDiagram,GameComponent,openapi.yaml,Allows users to play the game,test/game.test.js; test/api.test.js
+NFR-1,Performance,SequenceDiagram1,GameComponent,internal.proto,Ensures the game responds quickly to user input,test/api.test.js (round-trip latency under 2s)
+ASR-1,Data durability,DeploymentDiagram,QuestionComponent,sql/question_ddl.sql,Ensures that question data is persisted and recoverable,test/question.test.js; test/storage.test.js
+ASR-2,Security,Security design,UserComponent/AdminComponent,openapi.yaml,Protects the local service and the administrator area,test/admin.test.js; test/api.test.js
+UC-PlayGame,Play Game,UseCaseDiagram,GameComponent,openapi.yaml,End user starts and completes a round,test/api.test.js
+UC-ViewScore,View Score,UseCaseDiagram,GameComponent,openapi.yaml,End user sees current and past scores,test/api.test.js
+UC-UpdateQuestions,Update Questions,UseCaseDiagram,AdminComponent,openapi.yaml,Administrator edits the question bank,test/admin.test.js
+UC-ViewHelp,View Help,UseCaseDiagram,GameComponent,openapi.yaml,End user reads the instructions,test/api.test.js
