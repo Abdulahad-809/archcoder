@@ -1,6 +1,6 @@
 # Sample output
 
-`space-fractions` is the project that ArchCoder generated from the two files in `examples/space-fractions`, on 31 December 2026. Nothing in it was edited by hand. `space-fractions-run-log` shows how it was made: the structured design, the run report, and every request, answer and tool call.
+`space-fractions` is the project that ArchCoder generated from the two files in `examples/space-fractions`, on 31 December 2026. Nothing that the model wrote was edited by hand. One file belongs to ArchCoder and was updated afterwards: `smoke/layout-audit.js`, because its first version reported a hidden picture as a problem on Windows. `space-fractions-run-log` shows how it was made: the structured design, the run report, and every request, answer and tool call.
 
 | | |
 | --- | --- |

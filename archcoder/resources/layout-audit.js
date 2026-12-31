@@ -19,6 +19,15 @@ function layoutAudit() {
     const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
     return !!hit && (el.contains(hit) || hit.contains(el));
   };
+  // True when a person sees at least some of the element, for example not when a dialog lies over all of it.
+  const partlySeen = (el) => {
+    const box = el.getBoundingClientRect();
+    const steps = [0.1, 0.3, 0.5, 0.7, 0.9];
+    return steps.some((x) => steps.some((y) => {
+      const hit = document.elementFromPoint(box.left + box.width * x, box.top + box.height * y);
+      return !!hit && (el.contains(hit) || hit.contains(el));
+    }));
+  };
   const overlap = (a, b) => [Math.min(a.right, b.right) - Math.max(a.left, b.left), Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)];
   const all = [...document.body.querySelectorAll('*')].filter(visible);
 
@@ -51,7 +60,7 @@ function layoutAudit() {
         return [s.backgroundColor, s.borderTopColor, s.outlineStyle === 'none' ? '' : s.outlineColor + s.outlineWidth, s.boxShadow].join('|');
       });
       const odd = equal.filter((_, i) => looks.filter((l) => l === looks[i]).length === 1);
-      if (odd.length === 1) problems.push(`${name(odd[0])} looks different from the choices next to it, as if it were already chosen. Focus the group or the question instead.`);
+      if (odd.length === 1 && !odd[0].matches(':hover')) problems.push(`${name(odd[0])} looks different from the choices next to it, as if it were already chosen. Focus the group or the question instead.`);
     }
   }
 
@@ -69,7 +78,8 @@ function layoutAudit() {
     const el = texts[i];
     if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX === 'hidden') problems.push(`The text of ${name(el)} is cut off.`);
   }
-  for (const picture of all.filter((el) => el.matches('svg, img, canvas') && !el.closest('button'))) {
+  // A picture behind a dialog is not a problem: only pictures that a person can see are compared.
+  for (const picture of all.filter((el) => el.matches('svg, img, canvas') && !el.closest('button') && partlySeen(el))) {
     const box = picture.getBoundingClientRect();
     if (box.width * box.height > 0.25 * width * height) continue; // a background
     texts.forEach((el, i) => {

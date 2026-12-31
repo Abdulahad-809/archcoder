@@ -49,6 +49,16 @@ jobs:
       - run: npm test
       - run: npm run smoke
       - run: npm run package
+      - name: The packaged game starts and stays open
+        shell: pwsh
+        run: |
+          $app = Start-Process (Get-ChildItem dist/*/SpaceFractions.exe).FullName -PassThru
+          Start-Sleep 15
+          if ($app.HasExited) { throw "SpaceFractions.exe closed with code $($app.ExitCode)" }
+          $title = (Get-Process SpaceFractions | Where-Object MainWindowTitle | Select-Object -First 1).MainWindowTitle
+          if ($title -notlike "Space Fractions*") { throw "No window was found" }
+          "Window: $title"
+          Stop-Process -Name SpaceFractions
       - uses: actions/upload-artifact@v4
         with:
           name: SpaceFractions
